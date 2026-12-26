@@ -1,6 +1,6 @@
 // 备件易查询 · 后台脚本：让浏览器认可为可安装的网页应用，并缓存主文件供离线打开
 const CACHE = 'spare-parts-pwa';
-const ASSETS = ['./备件易查询.html', './manifest.json', './icon-192.png', './icon-512.png'];
+const ASSETS = ['./index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function(e){
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(function(c){
