@@ -260,6 +260,10 @@
   html[data-perf="low"] .card-item{transition:transform .28s var(--ios-pop),background-color .12s var(--ios-ease);}
   html[data-perf="low"] .card-item:active{transform:none;}
   html[data-perf="low"] .card-item.selected{transform:scale(1.05);transition:transform .34s var(--ios-press),background-color .12s var(--ios-ease);}
+  /* 电脑端：点选不放大（只靠蓝底反馈），避免左右溢出；手机上仍保留 1.06 */
+  @media (min-width: 768px){
+    .card-item.selected{transform:none;}
+  }
   /* 长按标题：在「备件易查询」正下方、靠左展开两行信息（不占用右侧 ⋮ 的位置） */
   .title-wrap{position:relative;}
   .info-pop{left:0;right:auto;top:calc(100% + 4px);min-width:0;padding:9px 13px 10px;max-width:calc(100vw - 32px);transform-origin:top left;}
@@ -645,9 +649,10 @@
       <div class="modal-close" id="searchPosClose">&#215;</div>
     </div>
     <div class="modal-body">
-      <div class="ds-actions" style="margin:12px 0 4px;">
-        <button id="searchPosTop">上方</button>
-        <button id="searchPosBottom">下方</button>
+      <div style="font-size:12px;color:#78909C;text-align:center;line-height:1.7;margin:2px 0 8px;">搜索框和筛选框放在页面顶部还是底部。</div>
+      <div class="ds-actions" style="margin:8px 0 4px;">
+        <button id="searchPosTop">顶部</button>
+        <button id="searchPosBottom">底部</button>
       </div>
       <div style="font-size:12px;color:#78909C;text-align:center;line-height:1.7;margin:14px 0 6px;">筛选框显示或隐藏</div>
       <div class="ds-actions" style="margin:8px 0 4px;">
@@ -697,7 +702,7 @@
   const APP_VERSION_LABEL = 'v20261227';   // 展示给用户的版本号（日期按今天）
   // 内置的“当前数据源”显示地址：填在这里的地址，所有打开本文件的人都能看到（本机管理员改过的值优先于它）
   const BUILTIN_DISPLAY_SOURCE = 'https://wk-ysy.github.io/spare-parts/spare_parts.json';
-  const APP_BUILD = 'v20261227.10';      // 构建序号：每次发版往后加，用来判断线上是不是比本地新
+  const APP_BUILD = 'v20261227.13';      // 构建序号：每次发版往后加，用来判断线上是不是比本地新
   const SELF_UPDATE_KEY = 'sparePartsSelfUpdateAt';
   const SELF_UPDATE_MIN_GAP = 60000;     // 两次自动重新打开之间至少间隔，避免抖动或反复刷新
   const UPDATE_OWNER = 'wkByron';
